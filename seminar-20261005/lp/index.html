@@ -143,6 +143,16 @@ body{padding-top:64px}
 .chapter h3{font-size:21px;margin:0 0 12px 8px}
 .chapter p{color:#cdd8f0;margin-left:8px;max-width:36em}
 .chapter.turn h3{color:var(--yellow)}
+.soon{display:inline-block;margin-left:10px;padding:2px 12px;border-radius:999px;background:#f5b700;color:#0a2a66;font-size:13px;font-weight:900;vertical-align:middle}
+.bb{position:relative;width:280px;height:72px;margin:0 0 8px 8px}
+.bb svg{display:block}
+.bb-trail{clip-path:inset(0 100% 0 0)}
+.bb-ball{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;offset-path:path("M12 62 Q140 -22 268 50");offset-rotate:0deg;offset-distance:0%;opacity:0}
+.chapter.on .bb-trail{animation:bbtrail 1.5s ease-out .5s forwards}
+.chapter.on .bb-ball{animation:bbfly 1.5s ease-out .5s forwards}
+@keyframes bbtrail{to{clip-path:inset(0 0 0 0)}}
+@keyframes bbfly{0%{offset-distance:0%;opacity:1;rotate:0deg}100%{offset-distance:100%;opacity:1;rotate:720deg}}
+@media (prefers-reduced-motion:reduce){.bb-trail{clip-path:none}.bb-ball{offset-distance:100%;opacity:1}}
 .quote{position:relative;margin:20px 0 0 8px;background:#fff;color:var(--navy-deep);font-weight:900;border-radius:22px;padding:16px 22px;font-size:17px;line-height:1.7;max-width:36em}
 .quote::after{content:"";position:absolute;left:28px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
 .sign{margin-top:72px;background:#fff;color:var(--ink);border-radius:var(--r);padding:32px 24px}
@@ -361,6 +371,10 @@ body{padding-bottom:84px}
       <li class="chapter rv">
         <span class="no">01</span>
         <h3>プロ野球選手になりたかった。</h3>
+        <div class="bb" aria-hidden="true">
+          <svg viewBox="0 0 280 72" width="280" height="72"><path class="bb-trail" d="M12 62 Q140 -22 268 50" fill="none" stroke="#f5b700" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+          <span class="bb-ball"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M5.5 3.6c3 3 3 13.8 0 16.8M18.5 3.6c-3 3-3 13.8 0 16.8" fill="none" stroke="#e23" stroke-width="1.4" stroke-dasharray="1.6 1.8"/></svg></span>
+        </div>
         <p>幼いころからの夢は、プロ野球選手。高校を卒業するまで、学生時代のすべてを野球に打ち込みました。</p>
         <div class="quote">あのころ身につけた熱量と行動力が、いまの私につながっている。</div>
       </li>
@@ -476,13 +490,21 @@ body{padding-bottom:84px}
         <p class="muted small">本数や作業の範囲は、無料相談でお聞きしたうえでお見積りします。</p>
         <a class="btn btn-ghost" href="#contact">まずは無料相談から</a>
       </div>
+      <div class="card wide rv" id="ai">
+        <span class="tag y" aria-hidden="true">AI</span>
+        <span class="badge">作業をラクにしたいお店へ</span>
+        <h3>AI活用サポート<span class="soon">お試し価格</span></h3>
+        <div class="price"><strong>月額 10,000円</strong><span class="muted small">（税抜／税込11,000円）</span></div>
+        <p class="muted small">AIのちょっとした使い方をお教えします。「この作業、もっとラクにならない？」と声をかけていただければ、かんたんな作業を効率よくする仕組みを、Ykkn 山内がつくります。ほかのサービスに追加することもできます。</p>
+        <a class="btn btn-ghost" href="#contact">まずは無料相談から</a>
+      </div>
       <div class="card wide rv" id="community">
         <span class="tag y" aria-hidden="true">学ぶ</span>
         <span class="badge">仲間と学びたい方へ</span>
-        <h3>集客運営術コミュニティ</h3>
-        <div class="price"><strong>月額 50,000円</strong><span class="muted small">（税抜／税込55,000円）</span></div>
-        <p class="muted small">SNS、とくにYouTubeの運営に生かせる集客のやり方を、コミュニティで学べます。実際にうまくいった方法や、つまずいたところを共有しながら、自分のお店で使える形にしていきます。</p>
-        <a class="btn btn-ghost" href="#contact">まずは無料相談から</a>
+        <h3>集客運営術コミュニティ<span class="soon">準備中</span></h3>
+        <div class="price"><strong>月額 30,000円</strong><span class="muted small">（税抜／税込33,000円・予定）</span></div>
+        <p class="muted small">SNS、とくにYouTubeの運営に生かせる集客のやり方を、Discord（ディスコード）のコミュニティで学べる場を準備しています。お手伝いしたお店の実績が出しだい、スタートします。開始のお知らせは、LINEでお届けします。</p>
+        <a class="btn btn-ghost" href="https://line.me/R/ti/p/@031svhsj" target="_blank" rel="noopener">LINEでお知らせを受け取る</a>
       </div>
     </div>
   </div>
@@ -508,7 +530,7 @@ body{padding-bottom:84px}
   <div class="wrap" style="max-width:860px">
     <div class="center"><span class="label rv">FAQ</span></div>
     <h2 class="center scrub">よくあるご質問</h2>
-    <details class="rv"><summary>料金はいくらですか。初回無料ですか。</summary><p>はい、最初の30分の相談は無料です（Zoom可）。有料のサービスは、週1回のアドバイス（月額50,000円）、チャンネル運営代行（月額150,000円〜・作業量によって前後）、集客運営術コミュニティ（月額50,000円）です（いずれも税抜）。</p></details>
+    <details class="rv"><summary>料金はいくらですか。初回無料ですか。</summary><p>はい、最初の30分の相談は無料です（Zoom可）。有料のサービスは、週1回のアドバイス（月額50,000円）、チャンネル運営代行（月額150,000円〜・作業量によって前後）、AI活用サポート（月額10,000円・お試し価格）です（いずれも税抜）。このほか、集客運営術コミュニティ（月額30,000円・税抜の予定）を準備中です。</p></details>
     <details class="rv"><summary>継続してサポートしてもらうことはできますか。</summary><p>できます。ご自身で進めたい方は週1回のアドバイス（月額50,000円・税抜）、まるごと任せたい方はチャンネル運営代行（月額150,000円〜・税抜）をお選びいただけます。いきなり契約いただく必要はありません。まず無料相談で方向性を整理し、そのうえで必要かどうかをご判断ください。</p></details>
     <details class="rv"><summary>まだチャンネルを持っていなくても相談できますか。</summary><p>できます。これから始める方は、予定しているジャンルの相場と空いている場所を一緒に確認するところから始めます。</p></details>
     <details class="rv"><summary>顔出しをしていなくても大丈夫ですか。</summary><p>大丈夫です。顔を出さずに収益化した経験をもとに、顔出しなしでの設計もご提案できます。</p></details>
