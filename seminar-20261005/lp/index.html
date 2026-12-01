@@ -196,6 +196,14 @@ body{padding-top:64px}
 .badge{display:inline-block;background:var(--yellow-soft);color:var(--navy-deep);font-weight:900;font-size:13px;border-radius:999px;padding:3px 14px;margin-bottom:12px}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0 16px}
 .price s{color:var(--ink-muted)}
+.cmp{margin:14px 0 10px;display:grid;gap:12px}
+.cmp-row{background:var(--sky-soft);border-radius:18px;padding:14px 16px}
+.cmp-row p{margin:4px 0;font-size:15px;line-height:1.7}
+.cmp-ttl{font-weight:900;color:var(--navy)}
+.cmp-k{display:inline-block;min-width:6.5em;margin-right:10px;padding:1px 10px;border-radius:999px;background:#fff;color:var(--ink-muted,#666);font-size:12px;font-weight:700;text-align:center}
+.cmp-k.me{background:var(--navy);color:#fff}
+.cmp-row b{color:var(--red);font-size:22px;font-weight:900}
+@media(min-width:768px){.cmp{grid-template-columns:1fr 1fr}}
 .price strong{font-weight:900;font-size:36px;line-height:1.2;color:var(--red)}
 .list{margin:0 0 16px;padding-left:1.2em}
 .list li{margin-bottom:4px}
@@ -428,6 +436,24 @@ body{padding-bottom:84px}
         <p class="muted small">本数や作業の範囲は、無料相談でお聞きしたうえでお見積りします。</p>
         <a class="btn btn-ghost" href="#contact">まずは無料相談から</a>
       </div>
+      <div class="card wide rv" id="price-note">
+        <span class="tag y" aria-hidden="true">料金</span>
+        <span class="badge">料金について</span>
+        <h3>ほかの一般的な料金と、くらべてみてください</h3>
+        <div class="cmp">
+          <div class="cmp-row"><p class="cmp-ttl">SNS集客のアドバイス（月額）</p>
+            <p><span class="cmp-k">一般的な目安</span>個人：5万〜15万円／会社：20万〜50万円</p>
+            <p><span class="cmp-k me">Ykkn 山内</span><b>5万円</b></p></div>
+          <div class="cmp-row"><p class="cmp-ttl">SNS・YouTubeの運用代行（月額）</p>
+            <p><span class="cmp-k">一般的な目安</span>10万〜50万円</p>
+            <p><span class="cmp-k me">Ykkn 山内</span><b>15万円〜</b></p></div>
+        </div>
+        <p class="muted small">※ 一般的な目安は、各社がインターネットで公開している料金をもとに、当方で調べたものです（2026年12月時点・税抜）。内容や作業の範囲によって変わります。</p>
+        <ul class="list muted small">
+          <li><strong>いまは、はじめたばかりの価格です。</strong>お手伝いした実績が出しだい、順に値上げしていく予定です。</li>
+          <li><strong>結果が出るまでには、時間がかかります。</strong>SNSの集客は、早くても半年くらいはかかるとお考えください。あせらず、いっしょに積み上げていきます。</li>
+        </ul>
+      </div>
       <div class="card wide rv" id="ai">
         <span class="tag y" aria-hidden="true">AI</span>
         <span class="badge">作業をラクにしたいお店へ</span>
@@ -533,6 +559,7 @@ body{padding-bottom:84px}
     <div class="center"><span class="label rv">FAQ</span></div>
     <h2 class="center scrub">よくあるご質問</h2>
     <details class="rv"><summary>料金はいくらですか。初回無料ですか。</summary><p>はい、初回の30分の相談は無料です（Zoom可）。2回目からのご相談は、30分15,000円です。有料のサービスは、週1回のアドバイス（月額50,000円）、チャンネル運営代行（月額150,000円〜・作業量によって前後）、AI活用サポート（月額15,000円・ご質問は月5つまで）です（いずれも税抜）。このほか、集客運営術コミュニティ（月額30,000円・税抜の予定）を準備中です。</p></details>
+    <details class="rv"><summary>どのくらいで結果が出ますか。</summary><p>SNSの集客は、すぐには結果が出ません。業種ややり方によって変わりますが、早くても半年くらいはかかるとお考えください。そのあいだ、何を続けて、何を直すかを、いっしょに見ていきます。</p></details>
     <details class="rv"><summary>継続してサポートしてもらうことはできますか。</summary><p>できます。ご自身で進めたい方は週1回のアドバイス（月額50,000円・税抜）、まるごと任せたい方はチャンネル運営代行（月額150,000円〜・税抜）をお選びいただけます。いきなり契約いただく必要はありません。まず無料相談で方向性を整理し、そのうえで必要かどうかをご判断ください。</p></details>
     <details class="rv"><summary>まだチャンネルを持っていなくても相談できますか。</summary><p>できます。これから始める方は、予定しているジャンルの相場と空いている場所を一緒に確認するところから始めます。</p></details>
     <details class="rv"><summary>顔出しをしていなくても大丈夫ですか。</summary><p>大丈夫です。顔を出さずに収益化した経験をもとに、顔出しなしでの設計もご提案できます。</p></details>
