@@ -74,6 +74,18 @@ p{margin:0 0 16px}
 .hd nav{display:none;gap:28px;font-weight:700;font-size:14px}
 .hd nav a{text-decoration:none;color:var(--navy-deep)}
 .hd .btn{padding:9px 18px;font-size:14px;box-shadow:none}
+.hd-r{display:flex;align-items:center;gap:10px}
+.menu-btn{width:44px;height:44px;border:0;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:22px;height:3px;border-radius:2px;background:var(--navy-deep);transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{position:fixed;top:64px;left:0;right:0;z-index:49;background:#fff;border-bottom:3px dotted var(--navy);box-shadow:0 12px 24px rgba(6,36,99,.18);padding:8px 20px 20px;display:grid;max-height:calc(100vh - 64px);overflow:auto}
+.menu[hidden]{display:none}
+.menu a:not(.btn){display:block;padding:15px 4px;border-bottom:1px solid var(--line);color:var(--navy-deep);font-weight:900;text-decoration:none;font-size:16px}
+.menu .btn{margin-top:16px;justify-content:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.more-link{display:inline-block;margin-top:28px;color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:4px}
 body{padding-top:64px}
 
 /* waves */
@@ -196,6 +208,18 @@ body{padding-top:64px}
 .badge{display:inline-block;background:var(--yellow-soft);color:var(--navy-deep);font-weight:900;font-size:13px;border-radius:999px;padding:3px 14px;margin-bottom:12px}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0 16px}
 .price s{color:var(--ink-muted)}
+.est fieldset{border:0;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.est legend{font-weight:900;color:var(--navy);margin-bottom:10px;padding:0}
+.opt{display:flex;align-items:center;gap:12px;background:var(--sky-soft);border:3px solid transparent;border-radius:18px;padding:12px 16px;cursor:pointer}
+.opt input{flex:none;width:22px;height:22px;accent-color:var(--navy)}
+.opt b{display:block;font-weight:900;color:var(--navy-deep);line-height:1.5}
+.opt small{display:block;color:var(--ink-muted);font-size:13px}
+.opt:has(input:checked){border-color:var(--navy);background:#fff}
+.est-out{margin:24px 0 12px;background:var(--yellow-soft);border-radius:24px;padding:20px;text-align:center}
+.est-ttl{margin:0;font-weight:900;color:var(--navy-deep);font-size:14px}
+.est-num{margin:6px 0 0;font-weight:900;color:var(--red);font-size:20px;line-height:1.4}
+.est-num.on{font-size:34px}
+.est-sub{margin:6px 0 0}
 .cmp{margin:14px 0 10px;display:grid;gap:12px}
 .cmp-row{background:var(--sky-soft);border-radius:18px;padding:14px 16px}
 .cmp-row p{margin:4px 0;font-size:15px;line-height:1.7}
@@ -271,6 +295,7 @@ body{padding-bottom:84px}
   .sec{padding:128px 0}
   h2{font-size:36px}
   .hd nav{display:flex}
+  .menu-btn,.menu{display:none!important}
   .hero{padding:72px 0 150px}
   .hero-grid{grid-template-columns:1.15fr .85fr}
   .hero h1{font-size:44px}
@@ -321,11 +346,24 @@ body{padding-bottom:84px}
       Ykkn 山内
     </a>
     <nav aria-label="ページ内">
-      <a href="#results">実績</a><a href="#support">サポート</a><a href="#story">プロフィール</a><a href="#faq">よくある質問</a>
+      <a href="#results">実績</a><a href="#support">サービス・料金</a><a href="#estimate">かんたん見積り</a><a href="#faq">よくある質問</a><a href="profile.html">プロフィール</a>
     </nav>
-    <a class="btn btn-yellow js-form" href="#contact">無料相談</a>
+    <div class="hd-r">
+      <a class="btn btn-yellow js-form" href="#contact">無料相談</a>
+      <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <a href="#results">実績</a>
+  <a href="#support">サービス・料金</a>
+  <a href="#estimate">かんたん見積り</a>
+  <a href="#flow">相談までの流れ</a>
+  <a href="#faq">よくある質問</a>
+  <a href="profile.html">プロフィール</a>
+  <a href="#line">LINEで役立つ情報を受け取る</a>
+  <a class="btn btn-primary js-form" href="#contact">無料相談を申し込む</a>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -366,6 +404,7 @@ body{padding-bottom:84px}
       <div class="case rv"><h3>登録者500人 → 動画3本で1,000人増</h3><p>3年伸び悩んでいた友人の陸上チャンネル。ジャンルを俯瞰し「空いている場所」に企画を打ち込み、総再生4,000時間もこの3本で達成しました。</p></div>
       <div class="case rv" style="transition-delay:.12s"><h3>副業で「月5万円」の目標を達成</h3><p>親のチャンネル（登録者9,000人近く・現在進行形）。撮影は本人に任せ、サムネの手直しと企画の相談だけ。正しい考え方を共有すれば、作り手が私でなくても結果は出ます。</p></div>
     </div>
+    <p class="center" style="margin:0"><a class="more-link" href="profile.html">Ykkn 山内のプロフィールを読む →</a></p>
   </div>
   <div class="wave b" style="color:var(--navy)"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 0h1440v30c-200-40-400 30-620 20S380 0 200 25 60 50 0 40z" fill="currentColor"/></svg></div>
 </section>
@@ -471,13 +510,39 @@ body{padding-bottom:84px}
         <p class="muted small">SNS、とくにYouTubeの運営に生かせる集客のやり方を、Discord（ディスコード）のコミュニティで学べる場を準備しています。お手伝いしたお店の実績が出しだい、スタートします。開始のお知らせは、LINEでお届けします。</p>
         <a class="btn btn-ghost" href="https://line.me/R/ti/p/@031svhsj" target="_blank" rel="noopener">LINEでお知らせを受け取る</a>
       </div>
+      <div class="card wide rv" id="estimate">
+        <span class="tag" aria-hidden="true">見積り</span>
+        <span class="badge">料金のめやすを知りたい方へ</span>
+        <h3>かんたん見積り<span class="soon">30秒</span></h3>
+        <p class="muted small">2つ選ぶだけで、月々のだいたいの金額がわかります。</p>
+        <form class="est" onsubmit="return false">
+          <fieldset>
+            <legend>① どちらに近いですか？</legend>
+            <label class="opt"><input type="radio" name="est-plan" value="50000"><span><b>自分たちで投稿する。毎週アドバイスがほしい</b><small>週1回のアドバイス</small></span></label>
+            <label class="opt"><input type="radio" name="est-plan" value="150000" data-from="1"><span><b>企画から投稿まで、まるごと任せたい</b><small>チャンネル運営代行</small></span></label>
+            <label class="opt"><input type="radio" name="est-plan" value="0"><span><b>まずは話だけ聞いてみたい</b><small>初回無料相談（30分）</small></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>② AIで作業をラクにするサポートもつけますか？</legend>
+            <label class="opt"><input type="radio" name="est-ai" value="15000"><span><b>つける</b><small>AI活用サポート（ご質問は月5つまで）</small></span></label>
+            <label class="opt"><input type="radio" name="est-ai" value="0" checked><span><b>つけない</b></span></label>
+          </fieldset>
+          <div class="est-out" aria-live="polite">
+            <p class="est-ttl">概算の金額</p>
+            <p class="est-num" id="est-num">①を選ぶと、ここに金額が出ます</p>
+            <p class="est-sub muted small" id="est-sub"></p>
+          </div>
+          <p class="muted small">※ 表示はおおよその目安です。正式な金額は、無料相談でお話をうかがったうえでお伝えします。</p>
+          <a class="btn btn-primary js-form" href="#contact">無料相談を申し込む</a>
+        </form>
+      </div>
     </div>
   </div>
   <div class="wave b" style="color:var(--sky-soft)"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 0h1440v26c-220 36-420 30-640 6S420 4 220 30 60 48 0 36z" fill="currentColor"/></svg></div>
 </section>
 
 <!-- 流れ -->
-<section class="flow sec">
+<section class="flow sec" id="flow">
   <div class="wrap">
     <div class="center"><span class="label rv">HOW IT WORKS</span></div>
     <h2 class="center scrub">相談までの流れ</h2>
@@ -488,69 +553,6 @@ body{padding-bottom:84px}
       <li class="pop" style="transition-delay:.3s"><h3>次の一手を決める</h3><p class="muted small">ご自身で進めるか、有料のサポートを使うかは、相談のあとでゆっくり決めていただけます。無理なおすすめはしません。</p></li>
     </ol>
   </div>
-</section>
-
-<!-- ストーリー -->
-<section class="story sec" id="story">
-  <div class="wrap">
-    <span class="label rv">PROFILE</span>
-    <p class="story-lead scrub">前に出て、伸びなかった。<br>裏方に回って、<em>はじめて結果が出た。</em></p>
-    <ol class="chapters">
-      <li class="chapter rv">
-        <span class="no">01</span>
-        <h3>プロ野球選手になりたかった。</h3>
-        <div class="bb" aria-hidden="true">
-          <svg viewBox="0 0 280 72" width="280" height="72"><path class="bb-trail" d="M12 62 Q140 -22 268 50" fill="none" stroke="#f5b700" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
-          <span class="bb-ball"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M5.5 3.6c3 3 3 13.8 0 16.8M18.5 3.6c-3 3-3 13.8 0 16.8" fill="none" stroke="#e23" stroke-width="1.4" stroke-dasharray="1.6 1.8"/></svg></span>
-        </div>
-        <p>幼いころからの夢は、プロ野球選手。高校を卒業するまで、学生時代のすべてを野球に打ち込みました。</p>
-        <div class="quote">あのころ身につけた熱量と行動力が、いまの私につながっている。</div>
-      </li>
-      <li class="chapter rv">
-        <span class="no">02</span>
-        <h3>自分の力で、稼いでみたかった。その一心で、失敗を重ねた。</h3>
-        <p>社会に出てからの原動力は、「自分の力で稼いでみたい」という思いでした。目標は、毎月30万円を安定して稼ぐこと。</p>
-        <p>物販、プログラミング……いくつもの副業に挑戦しては、失敗してきました。それでも、目標から目をそらさずに進み続けた。失敗を重ねても立ち上がれること。それが、私の強さだと思っています。</p>
-      </li>
-      <li class="chapter rv">
-        <span class="no">03</span>
-        <h3>YouTubeで、前に出た。でも、伸びなかった。</h3>
-        <p>たどり着いたのが、YouTubeでした。会社員をしながら、企画も、台本も、撮影も、喋りも全部ひとりで。でも、思うようには伸びませんでした。正直に言うと、私は喋りがあまり上手くありません。</p>
-        <p>そこで、勝負を「自分」から「企画」に変えました。顔を出さず、視聴者が求めるものを調べ、空いている場所に企画を置く。地道な作業を積み重ねたチャンネルは7つ収益化し、1つのチャンネルだけで1.2億回再生されました。</p>
-        <div class="quote">伸びるかどうかを決めるのは、才能でも喋りでもなく、企画だった。</div>
-      </li>
-      <li class="chapter turn rv">
-        <span class="no">04</span>
-        <h3>誰かを支えたとき、いちばん心が動いた。</h3>
-        <p>3年間、登録者500人前後で止まっていた友人の陸上チャンネル。企画とサムネを一緒に考えた3本で、登録者は1,000人増えました。</p>
-        <p>親のチャンネルは、副業の目標「月5万円」を達成しました。正直、その数字は「いける」と思っていました。それよりも嬉しかったのは、自分の力で、親の生活が良くなる未来をつくれたことです。</p>
-        <p>いまは、YouTubeに取り組む方の生活や人生の相談にも乗っています。少しずつ元気を取り戻したり、小さな成功を報告してくれたりするたびに、心から嬉しくなる。野球でも、子どもに教えるのが好きでした。</p>
-        <div class="quote">私は前に出る人間ではなく、後ろから支える人間なんだ。そう肌で感じています。</div>
-      </li>
-      <li class="chapter rv">
-        <span class="no">05</span>
-        <h3>それでも、止まってしまったチャンネルがある。</h3>
-        <p>結果が出たはずの友人のチャンネルは、いま更新が止まっています。道筋には自信がありました。数字も、実際に出ていました。</p>
-        <p>それでも、会社員をしながら、あれだけ熱量の高い動画を作り続けるのは難しい。私たちは、その壁に直面しました。本当に熱の伝わる、良い動画なんです。だから今でも、悔しい。</p>
-        <div class="quote">道筋を示すだけでは足りない。続けられる体制まで、一緒につくる必要がある。</div>
-      </li>
-      <li class="chapter turn rv">
-        <span class="no">06</span>
-        <h3>この力を、地元・高砂の会社のために。</h3>
-        <p>会社やお店なら、チャンネルを「仕事」として続ける体制をつくれます。そして、私の力を全面的に使っていただける。</p>
-        <p>高砂は、私の地元です。高砂周辺の企業の皆さんの力になって、地域を元気にすることに携わりたい。そして何より、私はYouTubeが好きです。YouTubeで積み上げてきた知見や知識を、皆さんのYouTubeに、そしてほかのSNSにも使ってもらえたらと思っています。</p>
-        <div class="quote">YouTubeで得たすべてを、地元の会社の力に。</div>
-      </li>
-    </ol>
-    <div class="sign rv">
-      <p>そんな中、塩谷会計事務所さんから「セミナーを開けませんか」とお声がけをいただきました。教えること、誰かの成長を支えること。それが自分に合っていると感じ、2026年10月に、はじめてのセミナーを開きました。いまも、不定期で開催しています。</p>
-      <p>あなたの商品やサービスを、それを本当に求めている人に届ける。そのために、YouTubeやSNSで企画の道筋を立て、無理なく続けられるペースまで一緒に設計します。前に出るのは、あなたです。私は、その後ろで支え続けます。</p>
-      <p>まだまだ至らないところもあるかもしれません。それでも、こんな私でよければ、どうぞよろしくお願いいたします。</p>
-      <p class="name">Ykkn 山内</p>
-      <a class="btn btn-primary js-form" href="#contact">まずは無料相談で話してみる</a>
-    </div>
-  </div>
-  <div class="wave b" style="color:var(--navy-deep)"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 0h1440v28c-160 30-340 34-520 8S560 0 380 26 100 52 0 30z" fill="currentColor"/></svg></div>
 </section>
 
 <!-- FAQ -->
@@ -639,6 +641,39 @@ if (FORM_URL) {
 }
 </script>
 <script>
+/* 三本線メニュー */
+(function(){
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  if (!btn || !menu) return;
+  function set(open){ menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); }
+  btn.addEventListener('click', function(){ set(menu.hidden); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', function(e){ if (!menu.hidden && !e.target.closest('#menu,.menu-btn')) set(false); });
+})();
+/* かんたん見積り */
+(function(){
+  var form = document.querySelector('.est'); if (!form) return;
+  var num = document.getElementById('est-num'), sub = document.getElementById('est-sub');
+  function yen(n){ return n.toLocaleString('ja-JP') + '円'; }
+  function calc(){
+    var plan = form.querySelector('input[name="est-plan"]:checked');
+    var ai = form.querySelector('input[name="est-ai"]:checked');
+    if (!plan) return;
+    var total = (+plan.value) + (ai ? +ai.value : 0), from = plan.dataset.from ? '〜' : '';
+    num.classList.add('on');
+    if (total === 0) { num.textContent = '0円'; sub.textContent = '初回のご相談（30分）は無料です。2回目からは30分 15,000円（税抜）です。'; return; }
+    num.textContent = '月額 ' + yen(total) + from;
+    var t = '（税抜／税込' + yen(Math.round(total * 1.1)) + from + '）';
+    if (from) t += ' 動画の本数や、撮影のありなしで変わります。';
+    if (+plan.value === 0) t += ' ご相談そのものは、初回無料です。';
+    sub.textContent = t;
+  }
+  form.addEventListener('change', calc); calc();
+})();
+</script>
+<script>
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
@@ -677,7 +712,7 @@ if (FORM_URL) {
 
   /* 4) 右下のキャラクター：ヒーローを過ぎたら登場 */
   var buddy = document.querySelector('.buddy'), hero = document.querySelector('.hero');
-  function buddyCheck(){ buddy.classList.toggle('show', hero.getBoundingClientRect().bottom < 0); }
+  function buddyCheck(){ if (!buddy) return; buddy.classList.toggle('show', !hero || hero.getBoundingClientRect().bottom < 0); }
 
   var ticking = false;
   function onScroll(){ if (ticking) return; ticking = true;

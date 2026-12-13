@@ -28,3 +28,4 @@
 - 送信は `python3 scripts/line_broadcast.py <ファイル> [画像URL]`。「状態：OK」がないファイルは送らない。
 - 画像は事前に `seminar-20261005/lp/line-posts/` に置いて公開し、ファイルに「画像URL：」を書いておく。
 - OK済みの配信がない週は、送らずにオーナーへ次のネタを相談する。
+- ★ **公開OK前のLPの変更がブランチにあるときは、mainに入れない。** 配信のあと、`git diff --quiet origin/main -- seminar-20261005/lp/index.html seminar-20261005/lp/profile.html` で差があれば、配信の記録はブランチにコミット・pushするだけにして、PRは作らない（mainに入れるとLPが公開されてしまうため）。LPの公開OKをもらったときに、まとめてmainに入れる。
