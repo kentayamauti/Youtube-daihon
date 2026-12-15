@@ -227,7 +227,6 @@ body{padding-top:64px}
 .cmp-k{display:inline-block;min-width:6.5em;margin-right:10px;padding:1px 10px;border-radius:999px;background:#fff;color:var(--ink-muted,#666);font-size:12px;font-weight:700;text-align:center}
 .cmp-k.me{background:var(--navy);color:#fff}
 .cmp-row b{color:var(--red);font-size:22px;font-weight:900}
-@media(min-width:768px){.cmp{grid-template-columns:1fr 1fr}}
 .price strong{font-weight:900;font-size:36px;line-height:1.2;color:var(--red)}
 .list{margin:0 0 16px;padding-left:1.2em}
 .list li{margin-bottom:4px}
@@ -445,11 +444,12 @@ body{padding-bottom:84px}
         <a class="btn btn-primary js-form" href="#contact">無料相談を申し込む</a>
       </div>
       <div class="card rv" style="transition-delay:.12s">
-        <span class="tag" aria-hidden="true">相談</span>
-        <span class="badge">自分で進めたいお店へ</span>
-        <h3>週1回のアドバイス<br><span class="small">Ykkn 山内が毎週、集客の次の一手をお伝えします</span></h3>
+        <span class="tag" aria-hidden="true">戦略</span>
+        <span class="badge">SNSを運営しているお店・会社へ</span>
+        <h3>数字から見つける「勝ちパターン」<br><span class="small">週1回のアドバイス</span></h3>
         <div class="price"><strong>月額 50,000円</strong><span class="muted small">（税抜／税込55,000円）</span></div>
-        <p class="muted small">週1回のミーティング（Zoom可）で、投稿・企画・サムネ・数字を一緒にふり返り、次にやることを決めます。撮影や投稿はお店のみなさんで進めます。</p>
+        <p class="muted small">YouTubeなどのアナリティクス（見られ方の数字）を毎週拝見して、あなたのお店・会社だけの「勝ちパターン」を見つけます。どの投稿が、なぜ見られたのか。次に何を出せばいいのか。数字をもとに、戦略と次の一手をお伝えします。</p>
+        <p class="muted small">※ 撮影や投稿は、お店・会社のみなさんで進めていただきます。動画づくりや投稿の代行をご希望の場合は、別途ご相談ください。</p>
         <a class="btn btn-primary js-form" href="#contact">まずは無料相談から</a>
       </div>
       <div class="card wide rv">
@@ -463,18 +463,6 @@ body{padding-bottom:84px}
           <li>本業と両立できる投稿ペースの設計</li>
         </ul>
       </div>
-      <div class="card wide rv" id="plan">
-        <span class="tag" aria-hidden="true">代行</span>
-        <span class="badge">まるごと任せたいお店へ</span>
-        <h3>チャンネル運営代行</h3>
-        <div class="price"><strong>月額 150,000円〜</strong><span class="muted small">（税抜／税込165,000円〜・本数や作業量によって前後します）</span></div>
-        <ul class="list muted small">
-          <li><strong>企画・台本・編集・投稿</strong>まで、チャンネルの運営をまとめてお引き受けします</li>
-          <li><strong>数字のふり返り</strong>：見られ方を確かめて、次の企画に生かします</li>
-        </ul>
-        <p class="muted small">本数や作業の範囲は、無料相談でお聞きしたうえでお見積りします。</p>
-        <a class="btn btn-ghost" href="#contact">まずは無料相談から</a>
-      </div>
       <div class="card wide rv" id="price-note">
         <span class="tag y" aria-hidden="true">料金</span>
         <span class="badge">料金について</span>
@@ -483,9 +471,6 @@ body{padding-bottom:84px}
           <div class="cmp-row"><p class="cmp-ttl">SNS集客のアドバイス（月額）</p>
             <p><span class="cmp-k">一般的な目安</span>個人：5万〜15万円／会社：20万〜50万円</p>
             <p><span class="cmp-k me">Ykkn 山内</span><b>5万円</b></p></div>
-          <div class="cmp-row"><p class="cmp-ttl">SNS・YouTubeの運用代行（月額）</p>
-            <p><span class="cmp-k">一般的な目安</span>10万〜50万円</p>
-            <p><span class="cmp-k me">Ykkn 山内</span><b>15万円〜</b></p></div>
         </div>
         <p class="muted small">※ 一般的な目安は、各社がインターネットで公開している料金をもとに、当方で調べたものです（2026年12月時点・税抜）。内容や作業の範囲によって変わります。</p>
         <ul class="list muted small">
@@ -518,8 +503,7 @@ body{padding-bottom:84px}
         <form class="est" onsubmit="return false">
           <fieldset>
             <legend>① どちらに近いですか？</legend>
-            <label class="opt"><input type="radio" name="est-plan" value="50000"><span><b>自分たちで投稿する。毎週アドバイスがほしい</b><small>週1回のアドバイス</small></span></label>
-            <label class="opt"><input type="radio" name="est-plan" value="150000" data-from="1"><span><b>企画から投稿まで、まるごと任せたい</b><small>チャンネル運営代行</small></span></label>
+            <label class="opt"><input type="radio" name="est-plan" value="50000"><span><b>数字を見て、毎週アドバイスがほしい</b><small>数字から見つける「勝ちパターン」（週1回のアドバイス）</small></span></label>
             <label class="opt"><input type="radio" name="est-plan" value="0"><span><b>まずは話だけ聞いてみたい</b><small>初回無料相談（30分）</small></span></label>
           </fieldset>
           <fieldset>
@@ -560,9 +544,9 @@ body{padding-bottom:84px}
   <div class="wrap" style="max-width:860px">
     <div class="center"><span class="label rv">FAQ</span></div>
     <h2 class="center scrub">よくあるご質問</h2>
-    <details class="rv"><summary>料金はいくらですか。初回無料ですか。</summary><p>はい、初回の30分の相談は無料です（Zoom可）。2回目からのご相談は、30分15,000円です。有料のサービスは、週1回のアドバイス（月額50,000円）、チャンネル運営代行（月額150,000円〜・作業量によって前後）、AI活用サポート（月額15,000円・ご質問は月5つまで）です（いずれも税抜）。このほか、集客運営術コミュニティ（月額30,000円・税抜の予定）を準備中です。</p></details>
+    <details class="rv"><summary>料金はいくらですか。初回無料ですか。</summary><p>はい、初回の30分の相談は無料です（Zoom可）。2回目からのご相談は、30分15,000円です。有料のサービスは、数字から「勝ちパターン」を見つける週1回のアドバイス（月額50,000円）、AI活用サポート（月額15,000円・ご質問は月5つまで）です（いずれも税抜）。このほか、集客運営術コミュニティ（月額30,000円・税抜の予定）を準備中です。</p></details>
     <details class="rv"><summary>どのくらいで結果が出ますか。</summary><p>SNSの集客は、すぐには結果が出ません。業種ややり方によって変わりますが、早くても半年くらいはかかるとお考えください。そのあいだ、何を続けて、何を直すかを、いっしょに見ていきます。</p></details>
-    <details class="rv"><summary>継続してサポートしてもらうことはできますか。</summary><p>できます。ご自身で進めたい方は週1回のアドバイス（月額50,000円・税抜）、まるごと任せたい方はチャンネル運営代行（月額150,000円〜・税抜）をお選びいただけます。いきなり契約いただく必要はありません。まず無料相談で方向性を整理し、そのうえで必要かどうかをご判断ください。</p></details>
+    <details class="rv"><summary>継続してサポートしてもらうことはできますか。</summary><p>できます。アナリティクスの数字を毎週拝見して、勝ちパターンと次の一手をお伝えする「週1回のアドバイス」（月額50,000円・税抜）をご用意しています。動画づくりや投稿の代行は、別途ご相談ください。いきなり契約いただく必要はありません。まず無料相談で方向性を整理し、そのうえで必要かどうかをご判断ください。</p></details>
     <details class="rv"><summary>まだチャンネルを持っていなくても相談できますか。</summary><p>できます。これから始める方は、予定しているジャンルの相場と空いている場所を一緒に確認するところから始めます。</p></details>
     <details class="rv"><summary>顔出しをしていなくても大丈夫ですか。</summary><p>大丈夫です。顔を出さずに収益化した経験をもとに、顔出しなしでの設計もご提案できます。</p></details>
     <details class="rv"><summary>会社・お店のチャンネルでも相談できますか。</summary><p>はい。集客や商品販売が目的の場合、再生数が少なくても濃いお客さんに届けば売上は立ちます。目的に合わせた戦い方を整理します。</p></details>
@@ -666,7 +650,6 @@ if (FORM_URL) {
     if (total === 0) { num.textContent = '0円'; sub.textContent = '初回のご相談（30分）は無料です。2回目からは30分 15,000円（税抜）です。'; return; }
     num.textContent = '月額 ' + yen(total) + from;
     var t = '（税抜／税込' + yen(Math.round(total * 1.1)) + from + '）';
-    if (from) t += ' 動画の本数や、撮影のありなしで変わります。';
     if (+plan.value === 0) t += ' ご相談そのものは、初回無料です。';
     sub.textContent = t;
   }
